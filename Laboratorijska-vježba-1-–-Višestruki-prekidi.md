@@ -1,4 +1,3 @@
-# Laboratorijska vježba 1 – Višestruki prekidi
 
 ## 1. Opis sustava
 
