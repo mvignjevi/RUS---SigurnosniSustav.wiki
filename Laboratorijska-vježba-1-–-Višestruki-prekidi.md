@@ -50,58 +50,54 @@ Rad prekida mora biti snimljen i analiziran pomoću logičkog analizatora kako b
 
 <html>
 <body>
-<!--StartFragment-->
 <table>
 <tr>
-<td></td>
-<td></td>
-<tr>
-<tr>
-<td></td>
-<td></td>
-<tr>
+<th>ID</th>
+<th>Opis</th>
+</tr>
 <tr>
 <td></td>
 <td></td>
+</tr>
 <tr>
+<td>FR-1</td>
+<td>Sustav mora detektirati pritiske tipkala (BUTTON0, BUTTON1, BUTTON2) i aktivirati odgovarajuće LED diode.</td>
+</tr>
 <tr>
-<td></td>
-<td></td>
+<td>FR-2</td>
+<td>Prekid tipkala mora imati definirane prioritete: INT0 - Visoki, INT1 - Srednji, INT2 - Niski.</td>
+</tr>
 <tr>
+<td>FR-3</td>
+<td>Sustav mora ignorirati višestruke signale uzrokovane mehaničkim odbijanjem tipkala (implementirati debounce mehanizam).</td>
+</tr>
 <tr>
-<td></td>
-<td></td>
+<td>FR-4</td>
+<td>TIMER1 mora generirati prekid svake 1 sekunde i uključiti LED_Timer na kratko.</td>
+</tr>
 <tr>
+<td>FR-5</td>
+<td>Sustav mora mjeriti udaljenost pomoću HC-SR04 senzora.</td>
+</tr>
 <tr>
-<td></td>
-<td></td>
+<td>FR-6</td>
+<td>Ako je izmjerena udaljenost manja od 100 cm, LED_Sensor mora treptati svakih 200 ms.</td>
+</tr>
 <tr>
-ID | Opis
--- | --
-FR-1 | Sustav mora detektirati pritiske tipkala (BUTTON0, BUTTON1, BUTTON2) i aktivirati odgovarajuće LED diode.
-FR-2 | Prekid tipkala mora imati definirane prioritete: INT0 - Visoki, INT1 - Srednji, INT2 - Niski.
-FR-3 | Sustav mora ignorirati višestruke signale uzrokovane mehaničkim odbijanjem tipkala (implementirati debounce mehanizam).
-FR-4 | TIMER1 mora generirati prekid svake 1 sekunde i uključiti LED_Timer na kratko.
-FR-5 | Sustav mora mjeriti udaljenost pomoću HC-SR04 senzora.
-FR-6 | Ako je izmjerena udaljenost manja od 100 cm, LED_Sensor mora treptati svakih 200 ms.
-FR-7 | Ako pulseIn() ne vrati valjani rezultat, sustav mora ignorirati očitanje.
-FR-8 | Ako se istovremeno dogodi više prekida, mora se poštivati sljedeći prioritet: TIMER1 > INT0 > INT1 > INT2 > senzor.
-FR-9 | Implementacija mora koristiti millis() umjesto delay() gdje je moguće.
-FR-10 | Svaka LED dioda mora imati zasebnu funkciju za treptanje unutar odgovarajuće ISR rutine.
-
-<!--EndFragment-->
-</body>
+<td>FR-7</td>
+<td>Ako pulseIn() ne vrati valjani rezultat, sustav mora ignorirati očitanje.</td>
+</tr>
+<tr>
+<td>FR-8</td>
+<td>Ako se istovremeno dogodi više prekida, mora se poštivati sljedeći prioritet: TIMER1 > INT0 > INT1 > INT2 > senzor.</td>
+</tr>
+<tr>
+<td>FR-9</td>
+<td>Implementacija mora koristiti millis() umjesto delay() gdje je moguće.</td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>Svaka LED dioda mora imati zasebnu funkciju za treptanje unutar odgovarajuće ISR rutine.</td>
+</tr>
+</table>
 </html>
-***
-ID | Opis
--- | --
-FR-1 | Sustav mora detektirati pritiske tipkala (BUTTON0, BUTTON1, BUTTON2) i aktivirati odgovarajuće LED diode.
-FR-2 | Prekid tipkala mora imati definirane prioritete: INT0 - Visoki, INT1 - Srednji, INT2 - Niski.
-FR-3 | Sustav mora ignorirati višestruke signale uzrokovane mehaničkim odbijanjem tipkala (implementirati debounce mehanizam).
-FR-4 | TIMER1 mora generirati prekid svake 1 sekunde i uključiti LED_Timer na kratko.
-FR-5 | Sustav mora mjeriti udaljenost pomoću HC-SR04 senzora.
-FR-6 | Ako je izmjerena udaljenost manja od 100 cm, LED_Sensor mora treptati svakih 200 ms.
-FR-7 | Ako pulseIn() ne vrati valjani rezultat, sustav mora ignorirati očitanje.
-FR-8 | Ako se istovremeno dogodi više prekida, mora se poštivati sljedeći prioritet: TIMER1 > INT0 > INT1 > INT2 > senzor.
-FR-9 | Implementacija mora koristiti millis() umjesto delay() gdje je moguće.
-FR-10 | Svaka LED dioda mora imati zasebnu funkciju za treptanje unutar odgovarajuće ISR rutine.
