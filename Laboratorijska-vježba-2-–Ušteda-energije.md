@@ -37,6 +37,56 @@ Zastavice (`wakeUpByButton`, `wakeUpByWDT`) koriste se za razlikovanje izvora i 
   </tbody>
 </table>
 
+## 1.1 Implementacija – opis strukture i koda
+
+Program je napisan u Arduino okruženju korištenjem jezika C++ i standardnih AVR biblioteka. Funkcionalnost je organizirana modularno, s jasnim razdvajanjem faza rada:
+
+- **`setup()`**  
+  Inicijalna funkcija koja:
+  - Definira ulazno/izlazne pinove (`ledPin` i `buttonPin`)
+  - Pokreće serijsku komunikaciju (`Serial.begin()`)
+  - Postavlja eksterni prekid za gumb (`attachInterrupt()`)
+  - Inicijalizira Watchdog Timer za buđenje svakih 8 sekundi
+  - U početnoj fazi pali LED na 5 sekundi kako bi se označio start programa
+
+- **`loop()`**  
+  Glavna petlja sustava koja:
+  - Provjerava zastavice (`wakeUpByButton` i `wakeUpByWDT`) koje označavaju izvor buđenja
+  - Ovisno o zastavici, pali LED na određeno vrijeme:
+    - 5 sekundi ako je buđenje gumbom
+    - 1 sekunda ako je buđenje Watchdog timerom
+  - Nakon obavljene radnje, sustav se ponovno šalje u sleep mod
+
+- **`enterSleep()`**  
+  Funkcija koja:
+  - Postavlja `SLEEP_MODE_PWR_DOWN` kao režim spavanja
+  - Omogućuje sleep putem `sleep_enable()`
+  - Pokreće sleep (`sleep_cpu()`)
+  - Nakon buđenja, sleep se onemogućava (`sleep_disable()`)
+
+- **`wakeUp()` – ISR (prekidna rutina)**  
+  Aktivira se prilikom pritiska na gumb. Sadrži jednostavan **debounce mehanizam** pomoću `millis()` funkcije kako bi se spriječilo višestruko buđenje zbog mehaničkog šuma tipke.
+
+- **`WDT_vect` – ISR za Watchdog Timer**  
+  Ova rutina se poziva kada istekne Watchdog Timer (8 sekundi), postavljajući zastavicu `wakeUpByWDT`.
+
+- **`setupWatchdog()`**  
+  Postavlja Watchdog Timer u režim **interrupt-only** (bez resetiranja), s vremenskim intervalom od 8 sekundi (najduži dostupni na AVR-u).
+
+### Struktura kontrole toka:
+
+1. Pokretanje uređaja
+2. LED svijetli 5 sekundi (inicijalna indikacija)
+3. Ulazak u sleep (`POWER_DOWN`)
+4. Buđenje pomoću:
+   - Eksternog prekida (gumb)
+   - Watchdog timera
+5. Izvršenje radnje (LED svijetli)
+6. Povratak u sleep
+7. Ponavljanje ciklusa
+
+Ovakav pristup omogućuje vrlo nisku potrošnju energije i efikasno upravljanje radnim ciklusom mikrokontrolera bez kontinuiranog aktivnog rada.
+
 ---
 
 ## 2. Funkcionalna logika
@@ -146,4 +196,3 @@ Projekt pokazuje kako mikrokontroler može efikasno koristiti sleep modove za sm
 
 Wokwi je korišten za testiranje funkcionalnosti.  
 Za točnu analizu potrošnje energije potrebno je koristiti fizički mikrokontroler i mjerni alat.
-
