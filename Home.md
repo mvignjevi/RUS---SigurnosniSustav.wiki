@@ -1,6 +1,6 @@
 # Dobrodošli na RUS---SigurnosniSustav wiki!
 
-U nastavku se nalazi predložak dokumentacije pisane u Wiki.
+U nastavku se nalazi dokumentacija repozitorija vezan uz projektni zadataka i laboratorijske vježbe pisana u Wiki.
 
 ---
 
