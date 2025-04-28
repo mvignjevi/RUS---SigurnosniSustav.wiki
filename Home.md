@@ -23,7 +23,9 @@ Wiki je podijeljen u sljedeća poglavlja:
 2. **Analiza zahtjeva** – definirani funkcionalni i nefunkcionalni zahtjevi, dionici i aktori
 3. **Specifikacija zahtjeva sustava** – detaljni obrasci uporabe i UML dijagrami
 4. **Arhitektura sustava** – tehnički prikaz modula, sklopovlja i softverskih komponenti
-5. **Laboratorijske vježbe** – dokumentacija i simulacije vježbi unutar projekta
+5. **Testiranje** - opisani testni slučajevi i njihovi rezultati
+6. **Zaključak** - osvrt na projekt
+7. **Laboratorijske vježbe** – dokumentacija i simulacije vježbi unutar projekta
 
 ---
 
