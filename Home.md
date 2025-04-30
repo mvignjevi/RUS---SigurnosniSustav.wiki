@@ -11,7 +11,11 @@ Ova Wiki dokumentacija prati izradu i razvoj projekta iz kolegija *Razvoj ugradb
 Cilj projekta je dizajn i implementacija jednostavnog sigurnosnog sustava temeljenog na mikrokontroleru, koji koristi detekciju pokreta, zvučnu i vizualnu signalizaciju te optimizaciju potrošnje energije kroz rad s prekidima i sleep modom. Projekt se izrađuje i testira u simulacijskom okruženju Wokwi.
 
 ---
+## Link na simulaciju
 
+https://wokwi.com/projects/429157360097100801 
+
+---
 ## Tim
 **Maja Vignjević**
 
